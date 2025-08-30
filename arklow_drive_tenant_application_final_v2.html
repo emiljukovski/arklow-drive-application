@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant Application Form - Arklow Drive</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2, h3 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .button-group button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .submit-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .pdf-btn {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+    <script>
+        function addAdultSections() {
+            const numAdults = parseInt(document.getElementById('num_adults').value);
+            const container = document.getElementById('additional_adults');
+            container.innerHTML = '';
+            for (let i = 1; i < numAdults; i++) {
+                const div = document.createElement('div');
+                div.className = 'section';
+                div.innerHTML = `
+                    <h3>Additional Adult ${i}</h3>
+                    <label>Full Legal Name</label><input type="text" name="adult_${i}_name">
+                    <label>Date of Birth</label><input type="date" name="adult_${i}_dob">
+                    <label>Driver’s License #</label><input type="text" name="adult_${i}_license">
+                    <label>Car - make/model/year</label><input type="text" name="adult_${i}_car">
+                    <label>Phone Number</label><input type="tel" name="adult_${i}_phone">
+                    <label>Email Address</label><input type="email" name="adult_${i}_email">
+                    <h4>Employment & Income Verification</h4>
+                    <label>Current employer</label><input type="text" name="adult_${i}_employer">
+                    <label>Position/Job Title</label><input type="text" name="adult_${i}_position">
+                    <label>Current income</label><input type="number" name="adult_${i}_income">
+                    <label>How long with this employer</label><input type="text" name="adult_${i}_duration">
+                    <label>Employer Contact</label><input type="text" name="adult_${i}_employer_contact">
+                    <label>Employer address</label><input type="text" name="adult_${i}_employer_address">
+                    <label>Previous occupation details</label><input type="text" name="adult_${i}_previous_occupation">
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        function validateForm(event) {
+            const checkboxes = document.querySelectorAll('.consent-checkbox');
+            for (let checkbox of checkboxes) {
+                if (!checkbox.checked) {
+                    alert('Please agree to all consent statements before submitting.');
+                    event.preventDefault();
+                    return false;
+                }
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Tenant Application Form</h2>
+        <h3>Location: ARKLOW DRIVE, COLE HARBOUR</h3>
+        <form onsubmit="return validateForm(event)">
+            <label>Full Legal Name</label><input type="text" name="main_name">
+            <label>Date of Birth</label><input type="date" name="main_dob">
+            <label>Driver’s License #</label><input type="text" name="main_license">
+            <label>Car - make/model/year</label><input type="text" name="main_car">
+            <label>Phone Number</label><input type="tel" name="main_phone">
+            <label>Email Address</label><input type="email" name="main_email">
+            <label>How many adults will be living in the property</label><input type="number" id="num_adults" name="num_adults" onchange="addAdultSections()">
+            <label>How many children will be living in the Property</label><input type="number" name="num_children">
+            <label>Please provide the age of each child</label><textarea name="children_ages"></textarea>
+
+            <div class="section">
+                <h3>Rental History</h3>
+                <label>Current Address</label><textarea name="current_address"></textarea>
+                <label>Length of Residency</label><input type="text" name="residency_length">
+                <label>Current rent amount</label><input type="number" name="rent_amount">
+                <label>Reason for moving?</label><textarea name="reason_moving"></textarea>
+                <label>Current Landlord Name & Contact</label><input type="text" name="landlord_contact">
+                <label>Previous Address and Landlord Contact</label><textarea name="previous_address"></textarea>
+                <label>Do you smoke cigarettes/cannabis?</label><select name="smoke">
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </div>
+
+            <div class="section">
+                <h3>Employment & Income Verification</h3>
+                <label>Current employer</label><input type="text" name="main_employer">
+                <label>Position/Job Title</label><input type="text" name="main_position">
+                <label>Current income</label><input type="number" name="main_income">
+                <label>How long with this employer</label><input type="text" name="main_duration">
+                <label>Employer Contact</label><input type="text" name="main_employer_contact">
+                <label>Employer address</label><input type="text" name="main_employer_address">
+                <label>Previous occupation details</label><input type="text" name="main_previous_occupation">
+            </div>
+
+            <div class="section">
+                <h3>Additional Information</h3>
+                <label>Reference Name</label><input type="text" name="reference_name">
+                <label>Relationship</label><input type="text" name="reference_relationship">
+                <label>Phone Number</label><input type="tel" name="reference_phone">
+                <label>Do you have pets?</label><select name="have_pets">
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+                <label>How many Pets do you have?</label><input type="number" name="num_pets">
+                <label>What kind of pets and their ages</label><textarea name="pet_details"></textarea>
+            </div>
+
+            <div id="additional_adults"></div>
+
+            <div class="section">
+                <h3>Upload Documents</h3>
+                <label>ID or Driver License for all adults</label><input type="file" name="id_upload" multiple>
+                <label>Proof of Income for all adults</label><input type="file" name="income_upload" multiple>
+                <label>References or Recommendations</label><input type="file" name="references_upload" multiple>
+            </div>
+
+            <div class="section">
+                <h3>Consent & Authorization</h3>
+                <label><input type="checkbox" class="consent-checkbox" name="consent_contact"> I authorize the landlord to contact my references, employers, and previous landlords.</label>
+                <label><input type="checkbox" class="consent-checkbox" name="consent_credit"> I authorize the landlord to obtain a credit report as part of the screening process.</label>
+                <label><input type="checkbox" class="consent-checkbox" name="consent_certify"> I certify that the information provided is true and complete.</label>
+                <p>Landlord will provide the link to the SingleKey.com website, and the Applicants should apply for Tenant Report/Credit Check, which is required.</p>
+                <p><strong>Only successful applicants will be contacted for a viewing.</strong></p>
+            </div>
+
+            <label>Applicant Name</label><input type="text" name="applicant_name">
+            <label>Date</label><input type="date" name="application_date">
+            <label>Signature</label><input type="text" name="signature">
+
+            <div class="button-group">
+                <button type="submit" class="submit-btn">Submit Application</button>
+                <button type="button" class="pdf-btn" onclick="window.print()">Download as PDF</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
